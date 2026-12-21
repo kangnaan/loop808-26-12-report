@@ -127,7 +127,7 @@ tiles.forEach(([l,v,f])=>{const c=el("div","card");c.append(el("div","tl",l),el(
 const fl=document.getElementById("findings");
 [
   `저장공유단가 1위 ${bC.id}(${won(bC.cps,0)}): 조회수는 중간이지만 저장+공유가 ${nf(bC.ss)}건으로 가장 많습니다.`,
-  `CPV 1위 ${bV.id}(${won(bV.cpv,1)}): 조회수 ${nf(bV.views)}로 도달이 가장 컸습니다.`,
+  `CPV 1위 ${bV.id}(${won(bV.cpv,1)}): 조회수 ${nf(bV.views)}으로 조회수가 가장 높았습니다.`,
   `${wC.id}는 저장공유단가 ${won(wC.cps,0)}로 국내 평균의 약 ${nf(wC.cps/T.cps,1)}배, CPV는 약 ${nf(wC.cpv/T.cpv,1)}배라 재섭외 대상에서 제외를 권장합니다.`,
   `해외(RedNote)는 저장공유단가 ${won(o.cps,0)}로 국내 1위와 비슷하고, CPV ${won(o.cpv,1)}는 노출수 기준이라 참고용입니다.`,
 ].forEach(t=>fl.append(el("li",null,t)));
