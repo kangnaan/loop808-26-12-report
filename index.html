@@ -38,6 +38,8 @@ table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:ta
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 th{color:var(--muted);font-weight:500}
+tfoot td{font-weight:600;background:var(--bg)}
+tfoot tr:first-child td{border-top:2px solid var(--line)}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .tag.ovs{border-color:var(--c1);color:var(--c1);font-weight:600}
 .find li{margin:6px 0}
@@ -85,6 +87,7 @@ footer{color:var(--muted);font-size:12px}
     <div class="tw"><table>
       <thead><tr><th>계정</th><th>구분</th><th>단가</th><th>조회수</th><th>좋아요</th><th>댓글</th><th>공유</th><th>저장</th><th>결과 CPV</th><th>저장공유단가</th></tr></thead>
       <tbody id="tbody"></tbody>
+      <tfoot id="tfoot"></tfoot>
     </table></div>
   </section>
 
@@ -176,6 +179,14 @@ const tb=document.getElementById("tbody");
   const c0=el("td",null,r.id),c1=el("td");c1.append(seg);tr.append(c0,c1);
   [won(r.price),nf(r.views),nf(r.likes),nf(r.comments),nf(r.shares),nf(r.saves),won(r.cpv,1),won(r.cps,0)].forEach(v=>tr.append(el("td",null,v)));
   tb.append(tr);
+});
+
+const tf=document.getElementById("tfoot");
+[["국내 합계",`${dom.length}명`,dom],["해외 합계",`${ovs.length}명`,ovs],["전체 합계",`${DATA.length}명`,DATA]].forEach(([name,cnt,rows])=>{
+  const sp=sum(rows,r=>r.price),vw=sum(rows,r=>r.views),sv=sum(rows,r=>r.saves),sh=sum(rows,r=>r.shares);
+  const tr=document.createElement("tr");
+  [name,cnt,won(sp),nf(vw),nf(sum(rows,r=>r.likes)),nf(sum(rows,r=>r.comments)),nf(sh),nf(sv),won(sp/vw,1),won(sp/(sv+sh),0)].forEach(v=>tr.append(el("td",null,v)));
+  tf.append(tr);
 });
 </script>
 </body>
