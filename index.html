@@ -45,6 +45,26 @@ tfoot tr:first-child td{border-top:2px solid var(--line)}
 .find li{margin:6px 0}
 details{font-size:13px;color:var(--muted)}
 footer{color:var(--muted);font-size:12px}
+@media (max-width:640px){
+.wrap{padding:20px 14px 36px;gap:14px}
+h1{font-size:22px}
+.card{padding:14px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tv{font-size:20px}
+.tiles .card:first-child{grid-column:1/-1}
+.find{font-size:14px}
+.find{padding-left:18px}
+.tl{font-size:12px}
+.tf{font-size:11px}
+.bar{grid-template-columns:96px 1fr;font-size:12px;gap:6px}
+.bar .fill{height:14px}
+table{font-size:12px}
+th,td{padding:6px 8px}
+.tw{-webkit-overflow-scrolling:touch}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+tfoot td:first-child{background:var(--bg)}
+}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
