@@ -47,8 +47,6 @@ footer{color:var(--muted);font-size:12px}
 <div class="wrap">
   <header>
     <h1>루프808_26_12_방어 캠페인 결과</h1>
-    <p class="lede" id="lede"></p>
-    <p class="note">기준: 2026-12-21 집계 · 국내 Instagram 릴스 5건 + 해외 RedNote 1건 · 아래 비용 지표는 모두 낮을수록 효율이 좋습니다.</p>
   </header>
 
   <section class="tiles" id="tiles"></section>
@@ -116,8 +114,6 @@ const bC=best("cps"),bV=best("cpv"),wC=worst("cps");
 const o=ovs[0];
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
 
-document.getElementById("lede").textContent=
-  `국내 5명 통합 저장공유단가는 ${won(T.cps,0)}, 결과 CPV는 ${won(T.cpv,1)}입니다. 저장공유단가 1위는 ${bC.id}(${won(bC.cps,0)}), CPV 1위는 ${bV.id}(${won(bV.cpv,1)})입니다.`;
 
 const tiles=[
   ["국내 총 집행비",won(T.spend),`${dom.length}명 단가 합계`],
