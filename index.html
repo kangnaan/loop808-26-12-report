@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>루프808_26_12_방어 캠페인 결과</title>
+<meta name="claude:search" content="인플루언서 캠페인 결과 보고서. 국내 인스타그램 릴스 5건과 해외 1건의 조회수, 저장·공유 수, 결과 CPV와 저장공유단가를 카드, 가로 막대 차트, 표로 비교합니다. 캠페인 성과 리포트, KPI 요약.">
+<style>
+:root{--fg:#1f1e1b;--muted:#6b6862;--bg:#faf9f6;--panel:#fff;--line:#e6e3dc;--c0:#3b6fd8;--c1:#d9822b;--ok:#2f8a4c;--bad:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fg:#ecebe8;--muted:#a3a09a;--bg:#1b1a18;--panel:#24231f;--line:#3a3833;--c0:#6f9bf0;--c1:#f0a45a}}
+:root[data-theme=dark]{--fg:#ecebe8;--muted:#a3a09a;--bg:#1b1a18;--panel:#24231f;--line:#3a3833;--c0:#6f9bf0;--c1:#f0a45a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:28px;font-weight:600;margin:0}
+.lede{font-size:18px;margin:8px 0 0}
+.note{color:var(--muted);font-size:13px;margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.tl{color:var(--muted);font-size:13px}
+.tv{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
+.tf{color:var(--muted);font-size:12px;margin-top:4px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr;gap:8px;align-items:center;font-size:13px}
+.bar .name{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.bar .track{display:flex;align-items:center;gap:6px;min-width:0}
+.bar .fill{height:18px;border-radius:3px;min-width:2px}
+.bar .val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{color:var(--muted);font-weight:500}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.ovs{border-color:var(--c1);color:var(--c1);font-weight:600}
+.find li{margin:6px 0}
+details{font-size:13px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>루프808_26_12_방어 캠페인 결과</h1>
+    <p class="lede" id="lede"></p>
+    <p class="note">기준: 2026-12-21 집계 · 국내 Instagram 릴스 5건 + 해외 RedNote 1건 · 아래 비용 지표는 모두 낮을수록 효율이 좋습니다.</p>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card">
+    <h2>핵심 발견</h2>
+    <ul class="find" id="findings"></ul>
+  </section>
+
+  <section class="card">
+    <h2>계정별 저장공유단가</h2>
+    <p class="sub">단가 ÷ (저장 + 공유). 저장·공유 1건을 얻는 데 든 비용입니다.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>국내</span><span><i class="sw" style="background:var(--c1)"></i>해외</span></div>
+    <div class="bars" id="bars-cps"></div>
+  </section>
+
+  <section class="card">
+    <h2>계정별 결과 CPV</h2>
+    <p class="sub">단가 ÷ 조회수. 조회 1회에 든 비용입니다. RedNote는 노출수 기준이라 Instagram 조회수보다 유리하게 보일 수 있습니다.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--c0)"></i>국내</span><span><i class="sw" style="background:var(--c1)"></i>해외</span></div>
+    <div class="bars" id="bars-cpv"></div>
+  </section>
+
+  <section class="card">
+    <h2>계정별 상세</h2>
+    <p class="sub">저장공유단가가 낮은 순서입니다.</p>
+    <div class="tw"><table>
+      <thead><tr><th>계정</th><th>구분</th><th>단가</th><th>조회수</th><th>좋아요</th><th>댓글</th><th>공유</th><th>저장</th><th>결과 CPV</th><th>저장공유단가</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+  </section>
+
+  <details>
+    <summary>지표 정의와 기준</summary>
+    <ul>
+      <li>결과 CPV = 단가 ÷ 조회수</li>
+      <li>저장공유단가 = 단가 ÷ (저장 + 공유)</li>
+      <li>국내 통합 지표 = 집행비 합계 ÷ 조회수 합계(또는 저장+공유 합계)</li>
+      <li>저장·공유·좋아요·댓글: 2026-12-21 17:03~17:04 릴스 화면 기준. 조회수: 2026-12-21 시트 입력값.</li>
+      <li>RedNote 조회수는 노출수 기준이라 Instagram 재생 기준 조회수와 1:1 비교가 어렵습니다. 저장공유단가로 비교하는 편이 공정합니다.</li>
+    </ul>
+  </details>
+  <footer>Seoul-Link · 루프808 캠페인 결과 보고</footer>
+</div>
+
+<script>
+const DATA = [
+  {id:"muk._.suzy_",  seg:"국내", price:700000,  views:44000,  likes:292,  comments:11, shares:348, saves:105},
+  {id:"muk_tteul",    seg:"국내", price:1000000, views:26000,  likes:129,  comments:13, shares:252, saves:198},
+  {id:"themukeou",    seg:"국내", price:600000,  views:6626,   likes:61,   comments:19, shares:20,  saves:15},
+  {id:"mattjun11",    seg:"국내", price:700000,  views:26000,  likes:114,  comments:9,  shares:341, saves:262},
+  {id:"biteofyommy",  seg:"국내", price:900000,  views:42000,  likes:184,  comments:9,  shares:128, saves:46},
+  {id:"RedNote (해외)", seg:"해외", price:1000000, views:134639, likes:2122, comments:34, shares:441, saves:391},
+];
+const nf=(v,d=0)=>v==null?"—":v.toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const won=(v,d=0)=>v==null?"—":"₩"+nf(v,d);
+DATA.forEach(r=>{r.ss=r.saves+r.shares;r.cpv=r.price/r.views;r.cps=r.price/r.ss;});
+const dom=DATA.filter(r=>r.seg==="국내"), ovs=DATA.filter(r=>r.seg==="해외");
+const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+const T={spend:sum(dom,r=>r.price),views:sum(dom,r=>r.views),ss:sum(dom,r=>r.ss)};
+T.cpv=T.spend/T.views;T.cps=T.spend/T.ss;
+const best=f=>dom.reduce((a,b)=>b[f]<a[f]?b:a);
+const worst=f=>dom.reduce((a,b)=>b[f]>a[f]?b:a);
+const bC=best("cps"),bV=best("cpv"),wC=worst("cps");
+const o=ovs[0];
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+
+document.getElementById("lede").textContent=
+  `국내 5명 통합 저장공유단가는 ${won(T.cps,0)}, 결과 CPV는 ${won(T.cpv,1)}입니다. 저장공유단가 1위는 ${bC.id}(${won(bC.cps,0)}), CPV 1위는 ${bV.id}(${won(bV.cpv,1)})입니다.`;
+
+const tiles=[
+  ["국내 총 집행비",won(T.spend),`${dom.length}명 단가 합계`],
+  ["국내 통합 CPV",won(T.cpv,1),`조회수 합계 ${nf(T.views)}`],
+  ["국내 통합 저장공유단가",won(T.cps,0),`저장+공유 합계 ${nf(T.ss)}건`],
+  ["해외 · RedNote",`${won(o.cpv,1)} · ${won(o.cps,0)}`,"CPV · 저장공유단가 (조회수=노출수)"],
+];
+const tw=document.getElementById("tiles");
+tiles.forEach(([l,v,f])=>{const c=el("div","card");c.append(el("div","tl",l),el("div","tv",v),el("div","tf",f));tw.append(c);});
+
+const fl=document.getElementById("findings");
+[
+  `저장공유단가 1위 ${bC.id}(${won(bC.cps,0)}): 조회수는 중간이지만 저장+공유가 ${nf(bC.ss)}건으로 가장 많아 구매 의도 반응이 가장 좋습니다.`,
+  `CPV 1위 ${bV.id}(${won(bV.cpv,1)}): 조회수 ${nf(bV.views)}로 도달이 가장 컸습니다.`,
+  `${wC.id}는 저장공유단가 ${won(wC.cps,0)}로 국내 평균의 약 ${nf(wC.cps/T.cps,1)}배, CPV는 약 ${nf(wC.cpv/T.cpv,1)}배라 재섭외 대상에서 제외를 권장합니다.`,
+  `해외(RedNote)는 저장공유단가 ${won(o.cps,0)}로 국내 1위와 비슷하고, CPV ${won(o.cpv,1)}는 노출수 기준이라 참고용입니다.`,
+].forEach(t=>fl.append(el("li",null,t)));
+
+function bars(id,f,d){
+  const box=document.getElementById(id);
+  const rows=[...DATA].sort((a,b)=>a[f]-b[f]);
+  const max=Math.max(...rows.map(r=>r[f]));
+  rows.forEach(r=>{
+    const row=el("div","bar");
+    const nm=el("div","name",r.id);nm.title=r.id;
+    const tr=el("div","track");
+    const fi=el("div","fill");fi.style.width=`calc((100% - 90px) * ${r[f]/max})`;fi.style.background=r.seg==="해외"?"var(--c1)":"var(--c0)";
+    tr.append(fi,el("span","val",won(r[f],d)));
+    row.append(nm,tr);box.append(row);
+  });
+}
+bars("bars-cps","cps",0);
+bars("bars-cpv","cpv",1);
+
+const tb=document.getElementById("tbody");
+[...DATA].sort((a,b)=>a.cps-b.cps).forEach(r=>{
+  const tr=document.createElement("tr");
+  const seg=el("span",r.seg==="해외"?"tag ovs":"tag",r.seg);
+  const c0=el("td",null,r.id),c1=el("td");c1.append(seg);tr.append(c0,c1);
+  [won(r.price),nf(r.views),nf(r.likes),nf(r.comments),nf(r.shares),nf(r.saves),won(r.cpv,1),won(r.cps,0)].forEach(v=>tr.append(el("td",null,v)));
+  tb.append(tr);
+});
+</script>
+</body>
+</html>
