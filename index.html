@@ -118,7 +118,7 @@ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt
 const tiles=[
   ["총집행비 (국내+해외)",won(T.spend+sum(ovs,r=>r.price)),`국내 ${won(T.spend)}(${dom.length}명) · 해외 ${won(sum(ovs,r=>r.price))}(${ovs.length}명)`],
   ["국내 통합 CPV",won(T.cpv,1),`조회수 합계 ${nf(T.views)}`],
-  ["국내 통합 저장공유단가",won(T.cps,0),`저장+공유 합계 ${nf(T.ss)}건`],
+  ["국내 통합 저장공유단가",won(T.cps,0),`총 저장 ${nf(sum(dom,r=>r.saves))} · 총 공유 ${nf(sum(dom,r=>r.shares))}`],
   ["해외 · RedNote",`${won(o.cpv,1)} · ${won(o.cps,0)}`,`총집행비 ${won(o.price)}`],
 ];
 const tw=document.getElementById("tiles");
