@@ -16,6 +16,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,Bli
 h1{font-size:28px;font-weight:600;margin:0}
 .lede{font-size:18px;margin:8px 0 0}
 .note{color:var(--muted);font-size:13px;margin:4px 0 0}
+.grp{font-size:14px;font-weight:600;margin:16px 0 8px}
+#kpis .grp:first-child{margin-top:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
 .card h2{font-size:16px;margin:0 0 2px}
@@ -49,7 +51,14 @@ footer{color:var(--muted);font-size:12px}
     <h1>루프808_26_12_방어 캠페인 결과</h1>
   </header>
 
-  <section class="tiles" id="tiles"></section>
+  <section id="kpis">
+    <h3 class="grp" id="grp-all"></h3>
+    <div class="tiles" id="tiles-all"></div>
+    <h3 class="grp" id="grp-dom"></h3>
+    <div class="tiles" id="tiles-dom"></div>
+    <h3 class="grp" id="grp-ovs"></h3>
+    <div class="tiles" id="tiles-ovs"></div>
+  </section>
 
   <section class="card">
     <h2>핵심 발견</h2>
@@ -115,14 +124,26 @@ const o=ovs[0];
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
 
 
-const tiles=[
-  ["총집행비 (국내+해외)",won(T.spend+sum(ovs,r=>r.price)),`국내 ${won(T.spend)}(${dom.length}명) · 해외 ${won(sum(ovs,r=>r.price))}(${ovs.length}명)`],
-  ["국내 통합 CPV",won(T.cpv,1),`조회수 합계 ${nf(T.views)}`],
-  ["국내 통합 저장공유단가",won(T.cps,0),`총 저장 ${nf(sum(dom,r=>r.saves))} · 총 공유 ${nf(sum(dom,r=>r.shares))}`],
-  ["해외 · RedNote",`${won(o.cpv,1)} · ${won(o.cps,0)}`,`총집행비 ${won(o.price)}`],
-];
-const tw=document.getElementById("tiles");
-tiles.forEach(([l,v,f])=>{const c=el("div","card");c.append(el("div","tl",l),el("div","tv",v),el("div","tf",f));tw.append(c);});
+function seg(rows){
+  const spend=sum(rows,r=>r.price),views=sum(rows,r=>r.views),sv=sum(rows,r=>r.saves),sh=sum(rows,r=>r.shares);
+  return {n:rows.length,spend,views,sv,sh,cpv:spend/views,cps:spend/(sv+sh)};
+}
+const D=seg(dom),O=seg(ovs);
+const A=seg(DATA);
+document.getElementById("grp-all").textContent=`합계 · 국내 ${D.n}명 + 해외 ${O.n}명`;
+document.getElementById("grp-dom").textContent=`국내 · Instagram ${D.n}명`;
+document.getElementById("grp-ovs").textContent=`해외 · RedNote ${O.n}명`;
+function tilesFor(id,X,note){
+  const box=document.getElementById(id);
+  [
+    ["총집행비",won(X.spend),`${X.n}명 단가 합계`],
+    ["통합 CPV",won(X.cpv,1),`총 조회수 ${nf(X.views)}${note||""}`],
+    ["통합 저장공유단가",won(X.cps,0),`총 저장 ${nf(X.sv)} · 총 공유 ${nf(X.sh)}`],
+  ].forEach(([l,v,f])=>{const c=el("div","card");c.append(el("div","tl",l),el("div","tv",v),el("div","tf",f));box.append(c);});
+}
+tilesFor("tiles-all",A," (해외 노출수 포함, 참고용)");
+tilesFor("tiles-dom",D,"");
+tilesFor("tiles-ovs",O," (노출수 기준)");
 
 const fl=document.getElementById("findings");
 [
