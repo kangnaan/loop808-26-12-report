@@ -141,7 +141,7 @@ function tilesFor(id,X,note){
     ["통합 저장공유단가",won(X.cps,0),`총 저장 ${nf(X.sv)} · 총 공유 ${nf(X.sh)}`],
   ].forEach(([l,v,f])=>{const c=el("div","card");c.append(el("div","tl",l),el("div","tv",v),el("div","tf",f));box.append(c);});
 }
-tilesFor("tiles-all",A," (해외 노출수 포함, 참고용)");
+tilesFor("tiles-all",A," (해외 노출수 포함)");
 tilesFor("tiles-dom",D,"");
 tilesFor("tiles-ovs",O," (노출수 기준)");
 
@@ -150,7 +150,7 @@ const fl=document.getElementById("findings");
   `저장공유단가 1위 ${bC.id}(${won(bC.cps,0)}): 조회수는 중간이지만 저장+공유가 ${nf(bC.ss)}건으로 가장 많습니다.`,
   `CPV 1위 ${bV.id}(${won(bV.cpv,1)}): 조회수 ${nf(bV.views)}으로 조회수가 가장 높았습니다.`,
   `${wC.id}는 저장공유단가 ${won(wC.cps,0)}으로 국내 평균의 약 ${nf(wC.cps/T.cps,1)}배, CPV는 약 ${nf(wC.cpv/T.cpv,1)}배라 재섭외에서 제외합니다.`,
-  `해외(RedNote)는 저장공유단가 ${won(o.cps,0)}으로 국내 1위와 비슷하고, CPV ${won(o.cpv,1)}은 노출수 기준이라 참고용입니다.`,
+  `해외(RedNote)는 저장공유단가 ${won(o.cps,0)}으로 국내 1위와 비슷하고, CPV는 ${won(o.cpv,1)}입니다.`,
 ].forEach(t=>fl.append(el("li",null,t)));
 
 function bars(id,f,d){
